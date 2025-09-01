@@ -19,6 +19,10 @@ server {
         index index.html;
 
         server_name ziglang.org;
+        
+        if ($http_user_agent ~* (facebook)) {
+           return 403;
+        }
 
         gzip on;
         gzip_types
