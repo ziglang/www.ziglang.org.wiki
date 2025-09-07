@@ -24,6 +24,10 @@ server {
            return 403;
         }
 
+        if ($http_user_agent ~* (Microsoft-Delivery-Service)) {
+           return 403;
+        }
+
         gzip on;
         gzip_types
                 application/javascript
